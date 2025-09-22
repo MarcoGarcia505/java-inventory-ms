@@ -13,6 +13,7 @@ public class ProductMapper {
 
     public ProductResponse entityToResponse(Product product) {
         ProductResponse productResponse = new ProductResponse();
+        productResponse.setId(product.getId());
         productResponse.setSku(product.getSku());
         productResponse.setName(product.getName());
         productResponse.setStock(product.getStock());

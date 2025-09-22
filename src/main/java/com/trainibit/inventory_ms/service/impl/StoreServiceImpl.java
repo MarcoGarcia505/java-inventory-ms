@@ -2,6 +2,7 @@ package com.trainibit.inventory_ms.service.impl;
 
 import com.trainibit.inventory_ms.dto.request.StoreRequest;
 import com.trainibit.inventory_ms.dto.response.StoreResponse;
+import com.trainibit.inventory_ms.error.NoSuchElementException;
 import com.trainibit.inventory_ms.mapper.StoreMapper;
 import com.trainibit.inventory_ms.model.Store;
 import com.trainibit.inventory_ms.repository.StoreRepository;
@@ -29,9 +30,15 @@ public class StoreServiceImpl implements StoreService {
     }
 
     @Override
-    public StoreResponse getStoreById(Long idStore) {
-        Store store = storeRepository.findById(idStore).orElseThrow();
+    public StoreResponse getStoreById(Long idStore) throws NoSuchElementException {
+        Store store = storeRepository.findById(idStore).orElseThrow(() -> new NoSuchElementException("The shop doesn't exits"));
         return storeMapper.entityToResponse(store);
+    }
+
+    @Override
+    public Store getStore(Long idStore) {
+        Store store = storeRepository.findById(idStore).orElseThrow();
+        return store;
     }
 
     @Override
